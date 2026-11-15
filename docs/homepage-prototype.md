@@ -31,7 +31,7 @@ The existing Google Fonts import was moved before Tailwind so the build no longe
 - [x] Bowling guide implemented in the approved visual language and verified at desktop/mobile sizes; approved by the user before Survivors work began.
 - [x] Dedicated NOPAS Survivors subpage implemented at `/nopas/survivors/`, linked from the homepage and overview, and verified across five screen widths. Covers broader intended design, class roles, co-op, upgrades, progression and the owner-confirmed three beta events. User-approved before character section work began.
 
-The website's current Bowling and Survivors screenshots are approved. Bowling now uses the user's selected `Screenshot 2026-09-11 125442.png`, copied as `src/assets/bowling/minion-pins.png`; additional footage above is optional future improvement, not a provisional status for these approved images.
+The website's current Bowling and Survivors screenshots are approved. Bowling now uses the user's selected `Screenshot 2026-09-11 125442.png`, copied as `src/assets/bowling/minion-pins.png` (since replaced by the cleaned crop `minion-pins-card.png`, 2026-11-15); additional footage above is optional future improvement, not a provisional status for these approved images.
 
 ## Survivors verification
 
