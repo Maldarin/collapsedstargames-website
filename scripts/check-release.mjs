@@ -1,4 +1,8 @@
+// YouTube's response headers can exceed Node's 16 KB default and fail the external-link check
+// with "Header overflow", so re-run this script with a larger limit.
+if(!process.execArgv.some(a=>a.startsWith('--max-http-header-size'))){const {spawnSync}=await import('node:child_process');const r=spawnSync(process.execPath,['--max-http-header-size=65536',...process.execArgv,...process.argv.slice(1)],{stdio:'inherit'});process.exit(r.status??1);}
 import {chromium} from 'playwright';
+import sharp from 'sharp';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -20,6 +24,11 @@ for(const route of routes){
  assert.equal(await p.locator('main h1').count(),1,route+' single page title');
  assert.equal(await p.locator('html').getAttribute('lang'),'en');
  assert.ok(await p.locator('meta[name="description"]').getAttribute('content'));
+ // Share image: an absolute URL to a file this build ships, 1200x630 to match the og:image size meta.
+ const og=await p.locator('meta[property="og:image"]').getAttribute('content');const ogUrl=new URL(og);
+ assert.equal(ogUrl.origin,'https://collapsedstargames.com',route+' og:image origin');
+ const ogMeta=await sharp(join('dist',decodeURIComponent(ogUrl.pathname))).metadata().catch(()=>null);assert.ok(ogMeta,route+' og:image not in dist: '+og);
+ assert.deepEqual([ogMeta.width,ogMeta.height],[1200,630],route+' og:image size');
  const idList=await p.evaluate(()=>[...document.querySelectorAll('[id]')].map(e=>e.id));assert.equal(new Set(idList).size,idList.length,route+' duplicate ids');ids.set(route,new Set(idList));
  const data=await p.evaluate(()=>({links:[...document.querySelectorAll('a')].map(a=>({href:a.getAttribute('href'),label:(a.textContent.trim()||a.getAttribute('aria-label')||a.querySelector('img')?.alt||'').trim(),target:a.target,rel:a.rel})),media:[...document.images].map(e=>({src:e.currentSrc||e.src,alt:e.getAttribute('alt')})),text:document.querySelector('main').textContent}));
  for(const l of data.links){assert.ok(l.href&&l.href!=='#',route+' empty link');assert.ok(l.label,route+' unnamed link '+l.href);if(l.target==='_blank')assert.match(l.rel,/noopener|noreferrer/);links.push({from:route,...l});}

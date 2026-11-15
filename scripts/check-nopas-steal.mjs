@@ -53,6 +53,8 @@ assert.equal(await band.locator(`a[href="${self.href}"]`).count(),0,'closing ban
 // are not rendered, so read textContent plus alt text, title and description.
 const allText=[await page.title(),description,await page.locator('main').textContent(),...await page.locator('main img').evaluateAll(es=>es.map(e=>e.alt))].join('\n');
 assert.doesNotMatch(allText,/player battle|stakes|\/sec|per second|friday|weekly|\b42\b|16 trophies|nab a minion/i,'banned phrase');
+assert.doesNotMatch(allText,/\/hr\b|per hour|daily|coming soon|next map/i,'earn rate or promise');
+assert.doesNotMatch(allText,/\bEra\b/,'unreleased Era wording');
 assert.doesNotMatch(allText,/\bSAM\b|\bPFM\b|NMPA_/,'internal name');
 assert.doesNotMatch(allText,/\bthree (ways|modes|games)\b|\ball three\b|\b3 modes\b|\bfive games\b/i,'game count in copy');
 assert.equal(await page.locator('main a[href*="roblox.com/games/"]').count(),0,'no plain roblox.com/games links');

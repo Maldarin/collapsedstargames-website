@@ -98,8 +98,12 @@ for(const width of [320,390,768,1024,1440]) {
 }
 await page.setViewportSize({width:1440,height:1000});
 for(const id of ['games','match']) {
-  await page.locator(`.nopas-overview a[href$="#${id}"]`).first().click();
+  // Any visible in-page link to the anchor will do; it must land the target just under the sticky header.
+  const link=page.locator(`.nopas-overview a[href$="#${id}"]`).filter({visible:true});
+  assert.ok(await link.count()>=1,`a visible link to #${id}`);
+  await link.first().click();
   assert.equal(new URL(page.url()).hash,`#${id}`);
+  await page.waitForFunction(i=>{const t=document.getElementById(i).getBoundingClientRect().top;return t>=0&&t<200;},id);
 }
 const missingAnchors=await page.locator('.nopas-overview a[href^="#"]').evaluateAll(links=>links.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));
 assert.deepEqual(missingAnchors,[]);

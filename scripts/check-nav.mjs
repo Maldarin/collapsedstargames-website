@@ -1,10 +1,10 @@
-// Header "Games" disclosure: keyboard, outside click, focus leaving, no wrap at md widths,
-// mobile menu list, both themes. Needs `npx astro dev --host 127.0.0.1 --port 4321`.
+// Header "Games" disclosure: keyboard (incl. Shift+Tab), outside click, focus leaving, resize to mobile,
+// no wrap at md widths, mobile menu list, both themes, no-JS fallback link, no page or console errors. Needs `npx astro dev --host 127.0.0.1 --port 4321`.
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {mkdir} from 'node:fs/promises';import {join} from 'node:path';import {tmpdir} from 'node:os';
 import {GAMES} from '../src/lib/games.mjs';
 const BASE='http://127.0.0.1:4321';const out=process.env.NAV_SCREENSHOT_DIR||join(tmpdir(),'nopas-nav-review');await mkdir(out,{recursive:true});
 const expected=[...GAMES.map(g=>g.href),'/nopas/'];const labels=[...GAMES.map(g=>g.navLabel),'All games'];
-const b=await chromium.launch();const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+const b=await chromium.launch();const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
 const shot=name=>p.screenshot({path:join(out,name+'.png'),animations:'disabled',style:'astro-dev-toolbar{display:none!important}'});
 const go=async(route='/')=>{assert.equal((await p.goto(BASE+route,{waitUntil:'networkidle'})).status(),200,route);await p.evaluate(()=>document.fonts.ready);};
 // Load the page in a theme the way a visitor's saved choice does (pre-paint init script).
@@ -17,15 +17,17 @@ const closed=async msg=>{assert.equal(await expanded(),false,msg+': aria-expande
 await p.setViewportSize({width:1440,height:900});await go('/');
 assert.equal(await toggle.evaluate(e=>e.tagName),'BUTTON');assert.equal(await toggle.getAttribute('aria-controls'),'games-menu');
 assert.equal(await toggle.getAttribute('type'),'button');await closed('initial');
-assert.deepEqual(await p.locator('header nav > div > ul > li > a').evaluateAll(es=>es.map(e=>e.textContent.trim())),['Studio','Defenders','Collectors','Stats','Patch Notes','Lore'],'other nav links kept');
+assert.deepEqual(await p.locator('header nav > div > ul > li > a:not(.no-js-only)').evaluateAll(es=>es.map(e=>e.textContent.trim())),['Studio','Defenders','Collectors','Stats','Patch Notes','Lore'],'other nav links kept');
 await toggle.focus();await p.keyboard.press('Enter');assert.equal(await expanded(),true,'Enter opens');assert.equal(await menu.isVisible(),true);
 assert.deepEqual(await menu.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),expected,'menu hrefs');
 assert.deepEqual(await menu.locator('a').evaluateAll(es=>es.map(e=>e.textContent.trim())),labels,'menu labels');
 await p.keyboard.press('Escape');await closed('Escape');assert.equal(await p.evaluate(()=>document.activeElement?.id),'games-menu-toggle','focus back on toggle');
 await p.keyboard.press('Space');assert.equal(await expanded(),true,'Space opens');await p.keyboard.press('Space');await closed('Space closes');
-await p.keyboard.press('Enter');await p.keyboard.press('Tab');assert.deepEqual(await p.evaluate(()=>{const s=getComputedStyle(document.activeElement);return [s.outlineStyle,s.outlineOffset]}),['solid','-3px'],'focus ring inside the panel');await p.keyboard.press('Escape');await closed('Escape from a link');assert.equal(await p.evaluate(()=>document.activeElement?.id),'games-menu-toggle','focus back on toggle from link');
+await p.keyboard.press('Enter');await p.keyboard.press('Tab');const ring=await p.evaluate(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,offset:parseFloat(s.outlineOffset)}});assert.equal(ring.style,'solid','focus ring visible');assert.ok(ring.offset<=0,'focus ring drawn inside the panel: '+ring.offset);await p.keyboard.press('Escape');await closed('Escape from a link');assert.equal(await p.evaluate(()=>document.activeElement?.id),'games-menu-toggle','focus back on toggle from link');
 await p.keyboard.press('Enter');for(let i=0;i<expected.length;i++){await p.keyboard.press('Tab');assert.equal(await expanded(),true,'still open on item '+i);}
 await p.keyboard.press('Tab');await closed('Tab past last item');
+await toggle.focus();await p.keyboard.press('Enter');assert.equal(await expanded(),true,'reopens for Shift+Tab');await p.keyboard.press('Shift+Tab');await closed('Shift+Tab back out of the toggle');
+await toggle.click();assert.equal(await expanded(),true,'opens before resize');await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>document.getElementById('games-menu-toggle').getAttribute('aria-expanded')==='false');await p.setViewportSize({width:1440,height:900});await closed('resize to mobile and back');
 await toggle.click();assert.equal(await expanded(),true,'click opens');await p.locator('main').click({position:{x:4,y:4}});await closed('outside click');assert.equal(new URL(p.url()).pathname,'/');
 // Safari/iPad: a clicked button isn't focused, so Escape must work with focus on <body>,
 // and iOS sends no click for taps on non-interactive content, so a bare pointerdown must close it.
@@ -62,4 +64,9 @@ for(const theme of ['light','dark']){await p.setViewportSize({width:390,height:8
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'overflow 390');await shot(`mobile-390-${theme}`);}
 await p.locator('#mobile-games').getByRole('link',{name:'Steal a Minion',exact:true}).click();await p.waitForURL('**/nopas/steal-a-minion/');
 
-assert.deepEqual(errors,[]);console.log('PASS: Games disclosure (Enter/Space/Escape/Escape-from-body/Tab-out/outside click/outside tap/link), hrefs = GAMES + All games, no header wrap at 768/1024, both themes legible, mobile Games list, no page errors. '+out);await b.close();
+// No JavaScript: the toggle can't work, so a plain Games link to the games list replaces it.
+{const ctx=await b.newContext({javaScriptEnabled:false,viewport:{width:1440,height:900}});const q=await ctx.newPage();await q.goto(BASE+'/',{waitUntil:'load'});
+ assert.equal(await q.locator('#games-menu-toggle').isVisible(),false,'no-JS: toggle hidden');const nj=q.locator('#games-menu-wrap > a.no-js-only');assert.equal(await nj.isVisible(),true,'no-JS: Games link shown');assert.equal(await nj.getAttribute('href'),'/nopas/#games');assert.equal((await nj.textContent()).trim(),'Games');await ctx.close();}
+await p.setViewportSize({width:1440,height:900});assert.equal(await toggle.isVisible(),true,'with JS: toggle shown');assert.equal(await p.locator('#games-menu-wrap > a.no-js-only').isVisible(),false,'with JS: fallback link hidden');
+
+assert.deepEqual(errors,[]);console.log('PASS: Games disclosure (Enter/Space/Escape/Escape-from-body/Tab-out/Shift+Tab-out/resize/outside click/outside tap/link), hrefs = GAMES + All games, no header wrap at 768/1024, both themes legible, mobile Games list, no-JS Games link, no page or console errors. '+out);await b.close();

@@ -8,6 +8,8 @@ const routes=['/','/nopas/','/nopas/steal-a-minion/','/nopas/pants-rush/','/nopa
 const out=process.env.THEME_SCREENSHOT_DIR||join(tmpdir(),'nopas-theme-review');await mkdir(out,{recursive:true});
 const report=[];
 for(const route of routes){await p.goto('http://127.0.0.1:4321'+route,{waitUntil:'networkidle'});await p.evaluate(()=>{document.querySelectorAll('details').forEach(e=>e.open=true)});
+// Measure settled colours: a theme switch mid-transition (e.g. the stats tabs) reads as a false failure.
+await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'});
 for(const theme of ['light','dark']){await p.evaluate(t=>document.documentElement.dataset.theme=t,theme);await p.waitForTimeout(250);const r=await p.evaluate(inspectContrast);report.push({route,theme,...r});if(r.fails.length)console.log(route+' '+theme+' '+JSON.stringify(r.fails.slice(0,12)));}}
 await writeFile(join(out,'contrast.json'),JSON.stringify(report,null,2));
 console.log('Checked',report.reduce((n,r)=>n+r.checked,0),'failures',report.reduce((n,r)=>n+r.fails.length,0));await b.close();

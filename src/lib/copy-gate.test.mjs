@@ -4,12 +4,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const roots = ["src/pages", "src/components", "src/layouts"];
-const skip = (p) => p.split(String.fromCharCode(92)).join("/").includes("src/content/patch-notes");
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (skip(p)) continue;
     if (statSync(p).isDirectory()) walk(p, out);
     else out.push(p);
   }
