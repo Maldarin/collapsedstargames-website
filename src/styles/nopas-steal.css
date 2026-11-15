@@ -61,7 +61,7 @@
 .steal-gallery-grid figure:first-child img { object-position:center 30%; }
 .steal-gallery-grid img.steal-fit-contain { object-fit:contain; padding:4% 3%; }
 .steal-gallery-grid a:hover img { transform:scale(1.035); }
-.steal-gallery-grid a > span { position:absolute; right:10px; bottom:10px; background:#ffdb56; color:#131326; border:2px solid #131326; width:30px; height:30px; text-align:center; font-size:20px; }
+.steal-gallery-grid a > span[aria-hidden="true"] { position:absolute; right:10px; bottom:10px; background:#ffdb56; color:#131326; border:2px solid #131326; width:30px; height:30px; text-align:center; font-size:20px; }
 .steal-gallery-grid figcaption { padding:17px; }
 .steal-gallery-grid figcaption strong { display:block; font-family:var(--font-display); font-size:15px; margin-bottom:8px; }
 .steal-gallery-grid figcaption > span { display:block; font-size:12px; line-height:1.6; color:#ded2ee; }

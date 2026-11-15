@@ -105,6 +105,10 @@ for(const id of ['games','match']) {
   assert.equal(new URL(page.url()).hash,`#${id}`);
   await page.waitForFunction(i=>{const t=document.getElementById(i).getBoundingClientRect().top;return t>=0&&t<200;},id);
 }
+// Old shared /nopas/#modes links land at the start of the games.
+assert.equal(await page.locator('#modes').count(),1,'#modes alias exists');
+await page.goto(`${BASE}/nopas/#modes`,{waitUntil:'networkidle'});await page.waitForFunction(()=>{const t=document.getElementById('modes').getBoundingClientRect().top;return t>=0&&t<200;});
+assert.ok(await page.evaluate(()=>scrollY>200),'/nopas/#modes scrolled down to the games');
 const missingAnchors=await page.locator('.nopas-overview a[href^="#"]').evaluateAll(links=>links.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));
 assert.deepEqual(missingAnchors,[]);
 const routes=await page.locator('.nopas-overview a[href^="/"]').evaluateAll(links=>[...new Set(links.map(a=>a.getAttribute('href').split('#')[0]))]);

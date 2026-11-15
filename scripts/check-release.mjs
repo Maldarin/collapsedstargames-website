@@ -1,6 +1,6 @@
 // YouTube's response headers can exceed Node's 16 KB default and fail the external-link check
 // with "Header overflow", so re-run this script with a larger limit.
-if(!process.execArgv.some(a=>a.startsWith('--max-http-header-size'))){const {spawnSync}=await import('node:child_process');const r=spawnSync(process.execPath,['--max-http-header-size=65536',...process.execArgv,...process.argv.slice(1)],{stdio:'inherit'});process.exit(r.status??1);}
+if(!process.execArgv.some(a=>a.startsWith('--max-http-header-size'))){const {spawnSync}=await import('node:child_process');const r=spawnSync(process.execPath,['--max-http-header-size=65536',...process.execArgv,...process.argv.slice(1)],{stdio:'inherit'});if(r.error)console.error(r.error);process.exit(r.status??1);}
 import {chromium} from 'playwright';
 import sharp from 'sharp';
 import {readdir,readFile,stat} from 'node:fs/promises';

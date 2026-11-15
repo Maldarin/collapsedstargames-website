@@ -23,6 +23,10 @@ assert.equal(await page.locator('.game-spotlight .game-spotlight-play').getAttri
 assert.match(await page.locator('.game-spotlight .game-spotlight-play').getAttribute('rel')??'',/\bnoopener\b/,'spotlight Play rel=noopener');
 assert.equal(await page.locator(`#${SPOTLIGHT_ID}`).count(),1,`/#${SPOTLIGHT_ID} resolves to exactly one element`);
 assert.equal(await page.locator(`#${SPOTLIGHT_ID}`).getAttribute('class'),'game-spotlight','spotlight anchor is the spotlight band');
+// Old shared /#modes links (the retired 'ways to play' section) land at the start of the games.
+assert.equal(await page.locator('#modes').count(),1,'#modes alias exists');
+await page.goto('http://127.0.0.1:4321/#modes',{waitUntil:'networkidle'});await page.waitForFunction(()=>{const t=document.getElementById('modes').getBoundingClientRect().top;return t>=0&&t<200;});
+assert.ok(await page.evaluate(()=>scrollY>200),'/#modes scrolled down to the games');await page.evaluate(()=>scrollTo(0,0));
 assert.equal(await page.locator('.game-spotlight .game-spotlight-more').getAttribute('href'),spotlight.href);
 const cards=await page.locator('#games .game-card').evaluateAll(es=>es.map(e=>({id:e.id,gameId:e.dataset.gameId,href:e.getAttribute('href'),width:e.clientWidth,height:e.clientHeight})));
 console.log('desktop cards',cards,'overflow',await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));

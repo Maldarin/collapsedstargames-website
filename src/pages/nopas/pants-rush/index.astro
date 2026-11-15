@@ -24,7 +24,7 @@ const glance = [
 const steps = [
   { verb: "ZAP", title: "Pick a target.", body: "Citizens see you coming and run. Zap them with your De-Pantsinator anyway." },
   { verb: "GRAB", title: "Collect the pants.", body: "The pants come off. Scoop them up before somebody else does." },
-  { verb: "BANK", title: "Beam them up.", body: "Carry your haul to the mothership's beam and bank it before time runs out." },
+  { verb: "BANK", title: "Beam them up.", body: "Carry your haul to the mothership's beam and bank it before the clock runs out." },
   { verb: "BOSS", title: "Meet the manager.", body: "Hit the quota and the boss shows up. Knock it down, then depants it." },
 ];
 // Phase and boss names come from the game's PantsRushConfig.luau; the lines are the bosses' own WANTED-poster taglines.
@@ -77,7 +77,7 @@ const gallery = [...screenshots.map((s) => ({ ...s, kind: "shot" })), ...crew.ma
       <div class="overview-heading"><div><p class="overview-eyebrow">HOW A RUN WORKS</p><h2 id="how-title">Zap. Grab. Bank.<br/>Depants the boss.</h2></div><p>For once, the pants are not yours to defend.<br/>They are yours to take.</p></div>
       <p class="overview-section-intro">Each phase drops your crew into a new part of town with a pants quota to fill, against the clock if you picked Time Trial. Fill the quota and the phase boss turns up to stop you. It tries. The Pants Factory finale skips the quota and goes straight for the Golden Pants.</p>
       <ol class="rush-steps">{steps.map(step=><li class="rush-step"><p class="overview-eyebrow">{step.verb}</p><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
-      <div class="rush-lose"><p class="overview-eyebrow">HOW TO LOSE A PHASE</p><p>Run out of time, or get the whole crew knocked out, and the phase is lost. Dust yourself off and try it again.</p></div>
+      <div class="rush-lose"><p class="overview-eyebrow">HOW TO LOSE A PHASE</p><p>Run out of time in Time Trial, or get the whole crew knocked out, and the phase is lost. Dust yourself off and try it again.</p></div>
     </section>
 
     <section id="phases" class="overview-pad rush-phases" aria-labelledby="phases-title">
