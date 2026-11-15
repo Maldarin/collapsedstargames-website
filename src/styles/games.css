@@ -14,6 +14,7 @@
 :is(.game-spotlight,.games-block) a:focus-visible { outline:4px solid #fa3fa1; outline-offset:5px; }
 
 /* Spotlight: one big printed panel, logo as the heading, screenshot tilted beside it. */
+.game-anchor-alias { display:block; height:0; scroll-margin-top:90px; }
 .game-spotlight { padding:64px max(24px, calc((100vw - 1240px) / 2)) 24px; scroll-margin-top:90px; }
 .game-spotlight-panel { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:44px; align-items:center; padding:46px 46px 46px 50px; color:var(--game-ink); background-color:var(--game-color); background-image:radial-gradient(circle,#13132618 1.2px,transparent 1.7px); background-size:10px 10px; border:3px solid var(--game-ink); box-shadow:8px 8px 0 var(--game-ink); }
 .game-spotlight-badges { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
@@ -54,9 +55,11 @@
 
 html[data-theme="dark"] .game-extras { color:var(--comic-muted, #c5bed5); border-top-color:#74688a80; }
 html[data-theme="dark"] .game-extras :is(strong,b) { color:var(--comic-text, #fff9ed); }
-html[data-theme="dark"] .game-spotlight-panel { box-shadow:8px 8px 0 #05050c; }
-html[data-theme="dark"] .game-card { box-shadow:6px 6px 0 #05050c; }
-html[data-theme="dark"] .game-card:hover { box-shadow:9px 9px 0 #05050c; }
+/* Dark mode: a near-black shadow vanishes on the dark page, so tint it with the game's own colour. */
+html[data-theme="dark"] :is(.game-spotlight, .game-card) { --game-shadow:color-mix(in srgb, var(--game-color, #74688a) 38%, #05050c); }
+html[data-theme="dark"] .game-spotlight-panel { box-shadow:8px 8px 0 var(--game-shadow); }
+html[data-theme="dark"] .game-card { box-shadow:6px 6px 0 var(--game-shadow); }
+html[data-theme="dark"] .game-card:hover { box-shadow:9px 9px 0 var(--game-shadow); }
 
 @media (max-width:1100px) {
   .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }

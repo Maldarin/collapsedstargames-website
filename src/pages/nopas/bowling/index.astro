@@ -49,7 +49,7 @@ const otherGames = GAMES.filter((g) => g.id !== "bowling");
       </div>
       <figure class="bowling-hero-picture"><Image src={pins} alt="Orange Minion bowling pins and a blue ball on the NOPAS lane" widths={[640,960,1140]} sizes="(min-width: 800px) 52vw, 100vw" loading="eager"/><figcaption>Development screenshot · The beta is where it gets tuned.</figcaption></figure>
     </section>
-    <div class="bowling-stats" aria-label="Bowling at a glance">{[["4","Lanes"],["6","Players per lane"],["10","Frames of regret"],["300","Perfect game"]].map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
+    <div class="bowling-stats" role="group" aria-label="Bowling at a glance">{[["4","Lanes"],["6","Players per lane"],["10","Frames of regret"],["300","Perfect game"]].map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
 
     <section id="basics" class="overview-pad bowling-basics" aria-labelledby="basics-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">THE BASICS</p><h2 id="basics-title">Real bowling. Really.</h2></div><p>Keyboard, gamepad, and touch supported.<br/>Spectators welcome. Taunting encouraged.</p></div>
@@ -71,7 +71,7 @@ const otherGames = GAMES.filter((g) => g.id !== "bowling");
 
     <section id="gallery" class="overview-pad bowling-gallery" aria-labelledby="gallery-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">FACILITY PHOTOS</p><h2 id="gallery-title">Postcards from the lanes.</h2></div><p>Actual development screenshots.<br/>Open any image for a closer look.</p></div>
-      <div class="bowling-gallery-grid">{gallery.map(shot=><figure><a href={shot.image.src} target="_blank" rel="noopener" aria-label={`Open full-size screenshot: ${shot.title}`}><Image src={shot.image} alt={shot.alt} widths={[480,720,960]} sizes="(min-width: 1000px) 31vw, (min-width: 640px) 45vw, 90vw" loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span></figcaption></figure>)}</div>
+      <div class="bowling-gallery-grid">{gallery.map(shot=><figure><a href={shot.image.src} target="_blank" rel="noopener"><Image src={shot.image} alt={shot.alt} widths={[480,720,960]} sizes="(min-width: 1000px) 31vw, (min-width: 640px) 45vw, 90vw" loading="lazy"/><span aria-hidden="true">↗</span><span class="sr-only"> (full size, opens in a new tab)</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span></figcaption></figure>)}</div>
     </section>
 
     <section class="overview-pad bowling-welfare" aria-labelledby="welfare-title"><figure><Image src={shrunken} alt="A lone Minion pin left standing on the glowing pin deck" widths={[480,720]} sizes="(min-width: 800px) 40vw, 90vw" loading="lazy"/><figcaption>Development screenshot</figcaption></figure><div><p class="overview-eyebrow">A NOTE ON MINION WELFARE</p><h2 id="welfare-title">They're fine.</h2><p>Before every throw, the pins fidget, lean, get nervous, and taunt you, then jeer out loud when you miss. Between throws, any pin still standing is respotted right where it stood. At frame end the leftovers ride a tractor beam out of the lane, unharmed and deeply inconvenienced, and a fresh rack drops in. Anyone loitering in the pit gets beamed up with them and fed to a giant Minion.</p><p class="bowling-gag">The Collectors filed a formal complaint. The UPDF filed it under “fan mail.”</p></div></section>

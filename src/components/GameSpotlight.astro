@@ -9,6 +9,8 @@ import "../styles/games.css";
 const game = spotlightGame();
 const art = gameImage(game.id);
 ---
+{/* Old shared links to the retired "ways to play" section (/#modes, /nopas/#modes) land here, at the start of the games. */}
+<span id="modes" class="game-anchor-alias" aria-hidden="true"></span>
 <section class="game-spotlight" data-game-id={game.id} id={game.id} aria-labelledby="game-spotlight-title" style={`--game-color:${game.color}`}>
   <div class="game-spotlight-panel">
     <div class="game-spotlight-copy">

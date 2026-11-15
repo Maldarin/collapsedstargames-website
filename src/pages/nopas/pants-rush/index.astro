@@ -37,10 +37,10 @@ const phases = [
   { place: "Pants Factory", boss: "Golden Pants", bossLabel: "Finale", line: "Stop the cannons, smash the glass and carry the Golden Pants home. Then go giant: RAMPAGE HAUL.", finale: true },
 ];
 const features = [
-  { tag: "PICK YOUR ALIEN", title: "Commander, Overlord or Minion.", body: "Play as the Commander, the Overlord or a Minion. In co-op, a crew is up to two alien bosses and two Minion players. If someone gets knocked out, the rest of the crew can revive them.", note: "Whoever is carrying the pants is, technically, the most important alien." },
+  { tag: "PICK YOUR ALIEN", title: "Commander, Overlord or Minion.", body: "Play solo as the Commander or the Overlord, or join a crew as a Minion. In co-op, a crew is up to two alien bosses and two Minion players. If someone gets knocked out, the rest of the crew can revive them.", note: "Whoever is carrying the pants is, technically, the most important alien." },
   { tag: "CREW UP", title: "Solo, co-op or friends.", body: "Play Solo for your own private run, with a tutorial if you want one. Find Co-op to team up and start together from phase 1. Play with Friends to pick your crew from your server. Finish the solo tutorial and the game asks WANT A CREW? You can keep it solo, open it to friends, or open it to anyone looking for co-op.", note: "Aliens work better in groups. So do pants." },
   { tag: "TIME TRIAL OR UNLIMITED", title: "Race the clock. Or don't.", body: "Time Trial races the clock for medals and a place on the fastest-crew boards. Unlimited has no countdown, so you can play at your pace. Pick Easy, Normal or Hard either way.", note: "Hard brings fiercer waves and defenders with abilities. You were warned." },
-  { tag: "REWARDS", title: "It all goes home with you.", body: "Rewards go to your main NOPAS account: XP, coins and class mastery, plus titles for Gold medals. Time Trial pays the full reward; Unlimited pays less. No purchases needed.", note: "Gold on the Pants Factory makes you a Golden Pants Thief. It's a compliment." },
+  { tag: "REWARDS", title: "It all goes home with you.", body: "Rewards go to your main NOPAS account: XP and coins, class mastery for the Commander and Overlord, plus titles for Gold medals. Time Trial pays the full reward; Unlimited pays half the XP and no coins. No purchases needed.", note: "Gold on the Pants Factory makes you a Golden Pants Thief. It's a compliment." },
   { tag: "FANCY PANTS", title: "Very fancy. Very fast.", body: "In the first five phases, keep an eye out for the Fancy Pants: one gold, very well-dressed citizen who makes a run for it. Catch them for extra pants. Between phases, the next boss's WANTED poster tells you who's coming.", note: "The Fancy Pants know they're fancy. That's the problem." },
 ];
 const screenshots = [
@@ -55,7 +55,7 @@ const crew = [
 const gallery = [...screenshots.map((s) => ({ ...s, kind: "shot" })), ...crew.map((s) => ({ ...s, kind: "art" }))];
 ---
 
-<BaseLayout title="Pants Rush — NOPAS" description="Pants Rush: this time, you're the alien. Raid six phases for pants, solo or with a crew of up to four, with a boss waiting at the end of each. Now in open beta on Roblox.">
+<BaseLayout title="Pants Rush — NOPAS" ogImage="https://collapsedstargames.com/og/pants-rush-og.jpg" description="Pants Rush: this time, you're the alien. Raid six phases for pants, solo or with a crew of up to four, with a boss waiting at the end of each. Now in open beta on Roblox.">
   <div class="nopas-overview rush-page">
     <section class="overview-pad rush-hero" aria-labelledby="rush-title">
       <div class="rush-hero-copy">
@@ -71,11 +71,11 @@ const gallery = [...screenshots.map((s) => ({ ...s, kind: "shot" })), ...crew.ma
       </div>
       <figure class="rush-hero-picture"><Image src={commanderDeploy} alt="The Commander's armoured mech lands in the street behind a group of green aliens" widths={[640,960,1185]} sizes="(min-width: 800px) 50vw, 100vw" loading="eager"/><figcaption>Development screenshot · The Commander arrives. The pants should be worried.</figcaption></figure>
     </section>
-    <div class="rush-stats" aria-label="Pants Rush at a glance">{glance.map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
+    <div class="rush-stats" role="group" aria-label="Pants Rush at a glance">{glance.map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
 
     <section id="how-it-works" class="overview-pad rush-how" aria-labelledby="how-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">HOW A RUN WORKS</p><h2 id="how-title">Zap. Grab. Bank.<br/>Depants the boss.</h2></div><p>For once, the pants are not yours to defend.<br/>They are yours to take.</p></div>
-      <p class="overview-section-intro">Each phase drops your crew into a new part of town with a pants quota and a clock. Fill the quota and the phase boss turns up to stop you. It tries.</p>
+      <p class="overview-section-intro">Each phase drops your crew into a new part of town with a pants quota to fill, against the clock if you picked Time Trial. Fill the quota and the phase boss turns up to stop you. It tries. The Pants Factory finale skips the quota and goes straight for the Golden Pants.</p>
       <ol class="rush-steps">{steps.map(step=><li class="rush-step"><p class="overview-eyebrow">{step.verb}</p><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
       <div class="rush-lose"><p class="overview-eyebrow">HOW TO LOSE A PHASE</p><p>Run out of time, or get the whole crew knocked out, and the phase is lost. Dust yourself off and try it again.</p></div>
     </section>
@@ -93,7 +93,7 @@ const gallery = [...screenshots.map((s) => ({ ...s, kind: "shot" })), ...crew.ma
 
     <section id="gallery" class="overview-pad rush-gallery" aria-labelledby="gallery-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">SURVEILLANCE PHOTOS</p><h2 id="gallery-title">The crew, on the job.</h2></div><p>Screenshots from development, plus game artwork.<br/>Open any image for a closer look.</p></div>
-      <div class="rush-gallery-grid">{gallery.map(shot=><figure class={shot.kind === "art" ? "rush-art" : "rush-shot"}><a href={shot.image.src} target="_blank" rel="noopener" aria-label={`Open full-size image: ${shot.title}`}><Image src={shot.image} alt={shot.alt} widths={shot.kind === "art" ? [400,600,800] : [480,720,960]} sizes={shot.kind === "art" ? "(min-width: 1000px) 30vw, (min-width: 760px) 45vw, 90vw" : "(min-width: 1000px) 45vw, 90vw"} loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span><small>{shot.label}</small></figcaption></figure>)}</div>
+      <div class="rush-gallery-grid">{gallery.map(shot=><figure class={shot.kind === "art" ? "rush-art" : "rush-shot"}><a href={shot.image.src} target="_blank" rel="noopener"><Image src={shot.image} alt={shot.alt} widths={shot.kind === "art" ? [400,600,800] : [480,720,960]} sizes={shot.kind === "art" ? "(min-width: 1000px) 30vw, (min-width: 760px) 45vw, 90vw" : "(min-width: 1000px) 45vw, 90vw"} loading="lazy"/><span aria-hidden="true">↗</span><span class="sr-only"> (full size, opens in a new tab)</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span><small>{shot.label}</small></figcaption></figure>)}</div>
     </section>
 
     <section class="overview-pad rush-universe" aria-labelledby="universe-title">

@@ -13,9 +13,10 @@ interface Props {
 }
 
 // Header "Games" menu: every game, then the universe overview.
-const gameLinks = [...GAMES.map((g) => ({ href: g.href, label: g.navLabel })), { href: "/nopas/", label: "All games" }];
+const gameLinks = [...GAMES.map((g) => ({ href: g.href, label: g.navLabel })), { href: "/nopas/", label: "All games", divider: true }];
 
-// Default share image (1200x630) for every page that doesn't pass its own ogImage.
+// Default share image for every page that doesn't pass its own ogImage.
+// Every share image is 1200x630 (scripts/make-og-images.mjs builds the per-page ones).
 const DEFAULT_OG_IMAGE = "https://collapsedstargames.com/og/nopas-og-v2.jpg";
 const { title, description = "Collapsed Star Games — an independent game studio building multiplayer and single-player games designed to be remembered, replayed, and shared.", ogImage = DEFAULT_OG_IMAGE } = Astro.props;
 const fullTitle = title === "Collapsed Star Games" ? title : `${title} — Collapsed Star Games`;
@@ -33,14 +34,15 @@ const fullTitle = title === "Collapsed Star Games" ? title : `${title} — Colla
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={ogImage} />
-        {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:width" content="1200" />}
-        {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:height" content="630" />}
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/png" href="/favicon.png" />
 
         {/* Theme init — runs BEFORE first paint to avoid flash of wrong theme.
             Order: explicit user choice in localStorage > system preference > dark default. */}
         <script is:inline>
+            document.documentElement.classList.add("js");
             (function () {
                 try {
                     var saved = localStorage.getItem("csg-theme");
@@ -73,19 +75,21 @@ const fullTitle = title === "Collapsed Star Games" ? title : `${title} — Colla
                         <li><a href="/" class="hover:text-[var(--color-magenta-400)] transition">Studio</a></li>
                         {/* Games — a click/keyboard disclosure (not hover-only); behaviour in the script below */}
                         <li id="games-menu-wrap" class="relative">
+                            {/* Without JavaScript the toggle can't open, so a plain link to the games list stands in. */}
+                            <a href="/nopas/#games" class="no-js-only hover:text-[var(--color-magenta-400)] transition">Games</a>
                             <button
                                 id="games-menu-toggle"
                                 type="button"
                                 aria-expanded="false"
                                 aria-controls="games-menu"
-                                class="group flex items-center gap-1 hover:text-[var(--color-magenta-400)] aria-expanded:text-[var(--color-magenta-400)] transition"
+                                class="js-only group flex items-center gap-1 hover:text-[var(--color-magenta-400)] aria-expanded:text-[var(--color-magenta-400)] transition"
                             >Games<svg class="w-3 h-3 transition-transform group-aria-expanded:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 12 12" aria-hidden="true"><path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.5 6 8l3.5-3.5"></path></svg></button>
                             <ul
                                 id="games-menu"
                                 class="hidden absolute left-0 top-full mt-3 min-w-52 py-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--fg-primary)] shadow-lg"
                             >
                                 {gameLinks.map((link) => (
-                                    <li class={link.href === "/nopas/" ? "mt-1 pt-1 border-t border-[var(--border-medium)]" : undefined}>
+                                    <li class={link.divider ? "mt-1 pt-1 border-t border-[var(--border-medium)]" : undefined}>
                                         <a href={link.href} class="block px-4 py-2 hover:bg-[var(--surface-hover)] hover:text-[var(--color-magenta-400)] transition">{link.label}</a>
                                     </li>
                                 ))}

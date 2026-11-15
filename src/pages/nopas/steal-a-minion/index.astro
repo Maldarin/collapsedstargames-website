@@ -47,7 +47,7 @@ const gallery = [
 ];
 ---
 
-<BaseLayout title="Steal a Minion — NOPAS" description="Steal a Minion: fill your lot with minions in the UPDF Rift Yard. Buy them off the belt, sneak them out of the Evidence Locker, or nab them from the neighbours. Now in open beta on Roblox.">
+<BaseLayout title="Steal a Minion — NOPAS" ogImage="https://collapsedstargames.com/og/steal-a-minion-og.jpg" description="Steal a Minion: fill your lot with minions in the UPDF Rift Yard. Buy them off the belt, sneak them out of the Evidence Locker, or nab them from the neighbours. Now in open beta on Roblox.">
   <div class="nopas-overview steal-page">
     <section class="overview-pad steal-hero" aria-labelledby="steal-title">
       <div class="steal-hero-copy">
@@ -63,7 +63,7 @@ const gallery = [
       </div>
       <figure class="steal-hero-picture"><Image src={riftYard} alt="A player in the UPDF Rift Yard, minion lots on the left and the conveyor belt on the right" widths={[640,960,1050]} sizes="(min-width: 800px) 50vw, 100vw" loading="eager"/><figcaption>Development screenshot · The Rift Yard. Every lot wants minions.</figcaption></figure>
     </section>
-    <div class="steal-stats" aria-label="Steal a Minion at a glance">{glance.map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
+    <div class="steal-stats" role="group" aria-label="Steal a Minion at a glance">{glance.map(([value,label])=><div><strong>{value}</strong><span>{label}</span></div>)}</div>
 
     <section id="how-it-works" class="overview-pad steal-how" aria-labelledby="how-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">HOW IT WORKS</p><h2 id="how-title">Free minions.<br/>Some assembly required.</h2></div><p>Alien billing pays Bounty for every minion anyone is holding.<br/>It has never once checked who.</p></div>
@@ -82,7 +82,7 @@ const gallery = [
 
     <section id="gallery" class="overview-pad steal-gallery" aria-labelledby="gallery-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">EVIDENCE PHOTOS</p><h2 id="gallery-title">Exhibits A to D.</h2></div><p>Screenshots from development, plus game artwork.<br/>Open any image for a closer look.</p></div>
-      <div class="steal-gallery-grid">{gallery.map(shot=><figure><a href={shot.image.src} target="_blank" rel="noopener" aria-label={`Open full-size image: ${shot.title}`}><Image src={shot.image} alt={shot.alt} widths={[480,720,960]} sizes="(min-width: 1000px) 45vw, 90vw" loading="lazy" class={shot.fit === "contain" ? "steal-fit-contain" : undefined}/><span aria-hidden="true">↗</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span><small>{shot.label}</small></figcaption></figure>)}</div>
+      <div class="steal-gallery-grid">{gallery.map(shot=><figure><a href={shot.image.src} target="_blank" rel="noopener"><Image src={shot.image} alt={shot.alt} widths={[480,720,960]} sizes="(min-width: 1000px) 45vw, 90vw" loading="lazy" class={shot.fit === "contain" ? "steal-fit-contain" : undefined}/><span aria-hidden="true">↗</span><span class="sr-only"> (full size, opens in a new tab)</span></a><figcaption><strong>{shot.title}</strong><span>{shot.caption}</span><small>{shot.label}</small></figcaption></figure>)}</div>
     </section>
 
     <section class="overview-pad steal-universe" aria-labelledby="universe-title">

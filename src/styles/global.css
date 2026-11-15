@@ -169,6 +169,12 @@ html[data-theme="light"] {
     color-scheme: light;
 }
 
+/* Progressive enhancement: BaseLayout's head script adds html.js before first paint. */
+html:not(.js) .js-only,
+html.js .no-js-only {
+    display: none !important;
+}
+
 body {
     background:
         radial-gradient(ellipse at 20% 0%, var(--body-glow-1), transparent 55%),
