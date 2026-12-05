@@ -2,6 +2,10 @@
 import "../../../styles/nopas-utilities.css";
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { STATS_ENABLED } from "../../../lib/features.mjs";
+
+// Stats are switched off sitewide: send visitors (and old links) to the NOPAS page instead.
+if (!STATS_ENABLED) return Astro.redirect("/nopas/");
 
 /*
   Player stats. The site is a static Astro build on Cloudflare Pages, so there is no server to

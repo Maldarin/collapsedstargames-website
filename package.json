@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:stats": "node scripts/e2e-stats.mjs",
+    "test:stats-switch": "node scripts/check-stats-switch.mjs",
     "test:videos": "node scripts/e2e-videos.mjs",
     "test:unit": "node --test \"src/lib/*.test.mjs\" \"scripts/patch-notes/*.test.mjs\"",
     "test:patch-notes": "node scripts/e2e-patch-notes.mjs",

@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import csgLogo from "../assets/brand/CSG-Logo_clean.png";
 import { PLAY_URL, COMMUNITY_URL, DISCORD_URL, YOUTUBE_URL } from "../lib/links.mjs";
 import { GAMES } from "../lib/games.mjs";
+import { STATS_ENABLED } from "../lib/features.mjs";
 
 interface Props {
     title: string;
@@ -97,7 +98,7 @@ const fullTitle = title === "Collapsed Star Games" ? title : `${title} — Colla
                         </li>
                         <li><a href="/nopas/defenders/" class="hover:text-[var(--color-denim-400)] transition">Defenders</a></li>
                         <li><a href="/nopas/collectors/" class="hover:text-[var(--color-alien-400)] transition">Collectors</a></li>
-                        <li><a href="/nopas/stats/" class="hover:text-[var(--color-golden-400)] transition">Stats</a></li>
+                        {STATS_ENABLED && <li><a href="/nopas/stats/" class="hover:text-[var(--color-golden-400)] transition">Stats</a></li>}
                         <li><a href="/nopas/patch-notes/" class="hover:text-[var(--color-golden-400)] transition">Patch Notes</a></li>
                         <li><a href="/lore/" class="hover:text-[var(--color-chaos-400)] transition">Lore</a></li>
                     </ul>
@@ -191,7 +192,7 @@ const fullTitle = title === "Collapsed Star Games" ? title : `${title} — Colla
                     </li>
                     <li><a href="/nopas/defenders/" class="block py-2.5 hover:text-[var(--color-denim-400)] transition">Defenders</a></li>
                     <li><a href="/nopas/collectors/" class="block py-2.5 hover:text-[var(--color-alien-400)] transition">Collectors</a></li>
-                    <li><a href="/nopas/stats/" class="block py-2.5 hover:text-[var(--color-golden-400)] transition">Stats</a></li>
+                    {STATS_ENABLED && <li><a href="/nopas/stats/" class="block py-2.5 hover:text-[var(--color-golden-400)] transition">Stats</a></li>}
                     <li><a href="/nopas/patch-notes/" class="block py-2.5 hover:text-[var(--color-golden-400)] transition">Patch Notes</a></li>
                     <li><a href="/lore/" class="block py-2.5 hover:text-[var(--color-chaos-400)] transition">Lore</a></li>
                 </ul>

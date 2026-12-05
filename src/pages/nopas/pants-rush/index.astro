@@ -10,6 +10,7 @@ import "../../../styles/nopas-overview.css";
 import "../../../styles/nopas-rush.css";
 import { PLAY_URL } from "../../../lib/links.mjs";
 import { GAMES } from "../../../lib/games.mjs";
+import { STATS_ENABLED } from "../../../lib/features.mjs";
 
 const game = GAMES.find((g) => g.id === "pants-rush");
 if (!game) throw new Error("pants-rush is missing from GAMES");
@@ -83,7 +84,7 @@ const gallery = [...screenshots.map((s) => ({ ...s, kind: "shot" })), ...crew.ma
     <section id="phases" class="overview-pad rush-phases" aria-labelledby="phases-title">
       <div class="overview-heading"><div><p class="overview-eyebrow">THE CAMPAIGN</p><h2 id="phases-title">Six phases.<br/>Six very cross bosses.</h2></div><p>From the High School to the Pants Factory, in order.<br/>Quotes from their WANTED posters.</p></div>
       <ol class="rush-phase-list">{phases.map((p,i)=><li class:list={["rush-phase", { "rush-finale": p.finale }]}><p class="rush-phase-number">Phase {i+1}</p><h3>{p.place}</h3><p class="rush-boss"><span>{p.bossLabel ?? "Boss"}:</span> {p.boss}</p><p class="rush-line">{p.finale ? p.line : <q>{p.line}</q>}</p></li>)}</ol>
-      <div class="rush-board"><p>Every phase has a Time Trial board, and so does the full run.</p><a class="overview-button overview-yellow" href="/nopas/stats/#rush">See the fastest crews →</a></div>
+      <div class="rush-board">{STATS_ENABLED ? <><p>Every phase has a Time Trial board, and so does the full run.</p><a class="overview-button overview-yellow" href="/nopas/stats/#rush">See the fastest crews →</a></> : <p>Every phase has a Time Trial board, and so does the full run. Find them in the game.</p>}</div>
     </section>
 
     <section id="features" class="overview-pad rush-features" aria-labelledby="features-title">
