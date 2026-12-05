@@ -19,6 +19,12 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { chromium } from "playwright";
+import { STATS_ENABLED } from "../src/lib/features.mjs";
+
+if (!STATS_ENABLED) {
+    console.log("SKIP: stats are off (src/lib/features.mjs)");
+    process.exit(0);
+}
 
 const API_PORT = 8791, SITE_PORT = 8792;
 let apiUp = true;

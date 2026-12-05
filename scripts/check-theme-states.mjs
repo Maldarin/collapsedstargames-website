@@ -2,6 +2,7 @@ import {mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
+import {STATS_ENABLED} from '../src/lib/features.mjs';
 import assert from 'node:assert/strict';
 import {inspectContrast} from './theme-contrast.mjs';
 const out=process.env.THEME_SCREENSHOT_DIR||join(tmpdir(),'nopas-theme-review');
@@ -34,6 +35,8 @@ for(const [name,route,selector] of sections){
   }
  }
 }
+// Stats off (src/lib/features.mjs): /nopas/stats/ redirects, so there are no stats states to drive.
+if(!STATS_ENABLED){await b.close();console.log('PASS: system preference; keyboard toggle/menu; reload/navigation persistence; unchanged artwork; open documents; representative mobile/desktop contrast. SKIPPED: Stats states (stats are off).');process.exit(0);}
 // Test fixtures are intercepted in the browser only; no production data changes.
 let mode='populated',releases=[];const release=()=>releases.splice(0).forEach(r=>r());
 const rushFixture={robloxUserId:1,username:'Theme_Test_Player',stats:{runs:5,attempts:12,clears:9,medals:{Gold:3,Silver:2,Bronze:1},pants:160,defenderKOs:230,bossKOs:9,deaths:4,highestStage:4,fullClears:1,playtimeSeconds:2710,lastPlayed:'2026-11-08',bestTimes:[{stageIndex:1,stageId:'HighSchool',difficulty:'Normal',party:'solo',seconds:89.25,medal:'Gold'},{stageIndex:2,stageId:'GarageAlley',difficulty:'Hard',party:'coop',seconds:131.5,medal:'Silver'},{stageIndex:3,stageId:'Playground',difficulty:'Easy',party:'solo',seconds:150,medal:'Bronze'}]}};

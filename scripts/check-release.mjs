@@ -7,12 +7,15 @@ import {readdir,readFile,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {PLAY_URL,COMMUNITY_URL,DISCORD_URL,YOUTUBE_URL} from '../src/lib/links.mjs';
+import {STATS_ENABLED} from '../src/lib/features.mjs';
 const base=process.env.SITE_URL||'http://127.0.0.1:4321';
 async function files(dir){return (await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?files(join(dir,e.name)):join(dir,e.name)))).flat();}
 const built=await files('dist');
-const routes=built.filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replaceAll('\\','/').replace(/^dist\//,'').replace(/index\.html$/,''));
+const builtRoutes=built.filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replaceAll('\\','/').replace(/^dist\//,'').replace(/index\.html$/,''));
+// Stats off (src/lib/features.mjs): /nopas/stats/ is still a built file, but it is a redirect, not a page to audit or link to.
+const routes=STATS_ENABLED?builtRoutes:builtRoutes.filter(r=>r!=='/nopas/stats/');
 // Fixed site routes; each published patch note adds its own /nopas/patch-notes/<id>/ page on top.
-assert.equal(routes.filter(r=>!/^\/nopas\/patch-notes\/[^/]+\/$/.test(r)).length,21);
+assert.equal(builtRoutes.filter(r=>!/^\/nopas\/patch-notes\/[^/]+\/$/.test(r)).length,21);
 for(const f of built)assert.ok((await stat(f)).size<25*1024*1024,`Cloudflare asset size: ${f}`);
 const b=await chromium.launch({args:['--mute-audio']});
 const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});

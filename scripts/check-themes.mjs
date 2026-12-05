@@ -1,11 +1,12 @@
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
+import {STATS_ENABLED} from '../src/lib/features.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const out=process.env.THEME_SCREENSHOT_DIR || join(tmpdir(),'nopas-theme-review');
 await mkdir(out,{recursive:true});
-const routes=['/','/nopas/','/nopas/steal-a-minion/','/nopas/pants-rush/','/nopas/bowling/','/nopas/survivors/','/nopas/defenders/',...['security-officer','tailor-engineer','dr-peepers','athlete','needle-eye','citizen'].map(n=>`/nopas/defenders/${n}/`),'/nopas/collectors/',...['overlord','commander','minions'].map(n=>`/nopas/collectors/${n}/`),'/lore/','/nopas/stats/','/shop/'];
+const routes=['/','/nopas/','/nopas/steal-a-minion/','/nopas/pants-rush/','/nopas/bowling/','/nopas/survivors/','/nopas/defenders/',...['security-officer','tailor-engineer','dr-peepers','athlete','needle-eye','citizen'].map(n=>`/nopas/defenders/${n}/`),'/nopas/collectors/',...['overlord','commander','minions'].map(n=>`/nopas/collectors/${n}/`),'/lore/',...(STATS_ENABLED?['/nopas/stats/']:[]),'/shop/'];
 const browser=await chromium.launch({args:['--mute-audio']});
 const page=await browser.newPage({colorScheme:'light'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));

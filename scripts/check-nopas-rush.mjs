@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import {PLAY_URL} from '../src/lib/links.mjs';
 import {GAMES} from '../src/lib/games.mjs';
+import {STATS_ENABLED} from '../src/lib/features.mjs';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -46,8 +47,9 @@ const featuresText=(await page.locator('#features').textContent()).replace(/\s+/
 assert.match(featuresText,/main NOPAS account/,'rewards go to the main NOPAS account');
 assert.match(featuresText,/No purchases needed/,'no purchases needed');
 
-// The stats link goes to the Pants Rush board, and that anchor exists.
-const statsLink=page.locator(`main a[href="${STATS_LINK}"]`);assert.ok(await statsLink.count()>=1,`a link to ${STATS_LINK}`);
+// The stats link goes to the Pants Rush board, and that anchor exists. Stats off (src/lib/features.mjs): no link, and the line points in-game.
+if(STATS_ENABLED){const statsLink=page.locator(`main a[href="${STATS_LINK}"]`);assert.ok(await statsLink.count()>=1,`a link to ${STATS_LINK}`);}
+else{assert.equal(await page.locator('main a[href^="/nopas/stats/"]').count(),0,'stats off: no stats link');assert.match(await page.locator('.rush-board').innerText(),/Find them in the game\./,'stats off: board line points in-game');}
 
 // Gallery: at least four figures, every image actually loads.
 const figureCount=await page.locator('#gallery figure').count();assert.ok(figureCount>=4,`at least four gallery figures, got ${figureCount}`);
@@ -88,9 +90,9 @@ await page.setViewportSize({width:390,height:844});await page.getByRole('button'
 assert.deepEqual(errors,[],'browser errors');
 
 // The stats page has the #rush anchor the link points at, on the Pants Rush section.
-await page.goto(BASE+'/nopas/stats/',{waitUntil:'domcontentloaded'});const rush=page.locator('#rush');assert.equal(await rush.count(),1,'/nopas/stats/ has #rush');assert.equal(await rush.evaluate(e=>e.tagName),'SECTION','#rush is the Pants Rush section');assert.equal(await rush.locator('#rush-heading').count(),1,'#rush holds the Pants Rush heading');
+if(STATS_ENABLED){await page.goto(BASE+'/nopas/stats/',{waitUntil:'domcontentloaded'});const rush=page.locator('#rush');assert.equal(await rush.count(),1,'/nopas/stats/ has #rush');assert.equal(await rush.evaluate(e=>e.tagName),'SECTION','#rush is the Pants Rush section');assert.equal(await rush.locator('#rush-heading').count(),1,'#rush holds the Pants Rush heading');}
 
 // Invasion has no page: its link is an anchor on /nopas/.
 for(const g of others.filter(g=>g.href.includes('#'))){const [path,hash]=g.href.split('#');await page.goto(BASE+path,{waitUntil:'domcontentloaded'});assert.equal(await page.locator(`[id="${hash}"]`).count()>=1,true,`${g.href} anchor exists`);}
 
-console.log(`PASS: one h1 + description, five widths (no overflow, no clipped headings), Play → PLAY_URL in a new tab, PLAY → Invasion → Pants Rush directions, six phases in order, ${featureCount} keyboard disclosures, rewards + no purchases, ${figureCount} loaded gallery images + full-size popup, ↗ only on new-tab links, anchors, local links all 200, stats link → #rush (exists), closing band → ${others.length} other games, banned phrases, reduced motion, mobile menu, no browser errors.`);console.log(out);await browser.close();
+console.log(`PASS: one h1 + description, five widths (no overflow, no clipped headings), Play → PLAY_URL in a new tab, PLAY → Invasion → Pants Rush directions, six phases in order, ${featureCount} keyboard disclosures, rewards + no purchases, ${figureCount} loaded gallery images + full-size popup, ↗ only on new-tab links, anchors, local links all 200, ${STATS_ENABLED?'stats link → #rush (exists)':'stats link hidden (stats off)'}, closing band → ${others.length} other games, banned phrases, reduced motion, mobile menu, no browser errors.`);console.log(out);await browser.close();

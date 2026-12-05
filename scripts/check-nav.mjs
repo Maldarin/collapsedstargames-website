@@ -1,7 +1,7 @@
 // Header "Games" disclosure: keyboard (incl. Shift+Tab), outside click, focus leaving, resize to mobile,
 // no wrap at md widths, mobile menu list, both themes, no-JS fallback link, no page or console errors. Needs `npx astro dev --host 127.0.0.1 --port 4321`.
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {mkdir} from 'node:fs/promises';import {join} from 'node:path';import {tmpdir} from 'node:os';
-import {GAMES} from '../src/lib/games.mjs';
+import {GAMES} from '../src/lib/games.mjs';import {STATS_ENABLED} from '../src/lib/features.mjs';
 const BASE='http://127.0.0.1:4321';const out=process.env.NAV_SCREENSHOT_DIR||join(tmpdir(),'nopas-nav-review');await mkdir(out,{recursive:true});
 const expected=[...GAMES.map(g=>g.href),'/nopas/'];const labels=[...GAMES.map(g=>g.navLabel),'All games'];
 const b=await chromium.launch();const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text());});
@@ -17,7 +17,7 @@ const closed=async msg=>{assert.equal(await expanded(),false,msg+': aria-expande
 await p.setViewportSize({width:1440,height:900});await go('/');
 assert.equal(await toggle.evaluate(e=>e.tagName),'BUTTON');assert.equal(await toggle.getAttribute('aria-controls'),'games-menu');
 assert.equal(await toggle.getAttribute('type'),'button');await closed('initial');
-assert.deepEqual(await p.locator('header nav > div > ul > li > a:not(.no-js-only)').evaluateAll(es=>es.map(e=>e.textContent.trim())),['Studio','Defenders','Collectors','Stats','Patch Notes','Lore'],'other nav links kept');
+assert.deepEqual(await p.locator('header nav > div > ul > li > a:not(.no-js-only)').evaluateAll(es=>es.map(e=>e.textContent.trim())),['Studio','Defenders','Collectors',...(STATS_ENABLED?['Stats']:[]),'Patch Notes','Lore'],'other nav links kept');
 await toggle.focus();await p.keyboard.press('Enter');assert.equal(await expanded(),true,'Enter opens');assert.equal(await menu.isVisible(),true);
 assert.deepEqual(await menu.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),expected,'menu hrefs');
 assert.deepEqual(await menu.locator('a').evaluateAll(es=>es.map(e=>e.textContent.trim())),labels,'menu labels');
